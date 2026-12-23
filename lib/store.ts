@@ -1,0 +1,122 @@
+import type { ActionEntry, AppState, GoalEntry, ValueEntry } from "@/lib/types";
+
+const STORAGE_KEY = "flexibly-app-v1";
+
+export const defaultState = (): AppState => ({
+  profile: { safetyAcknowledged: false, onboardingDone: false },
+  pathProgress: {},
+  preferences: { favoriteAnchorIds: [] },
+  values: [],
+  goals: [],
+  actions: [],
+  exerciseLog: [],
+});
+
+function loadRaw(): AppState {
+  if (typeof window === "undefined") return defaultState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) } as AppState;
+  } catch {
+    return defaultState();
+  }
+}
+
+export function readState(): AppState {
+  return loadRaw();
+}
+
+export function writeState(next: AppState) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  window.dispatchEvent(new Event("flexibly-store"));
+}
+
+export function patchState(patch: Partial<AppState>) {
+  writeState({ ...loadRaw(), ...patch });
+}
+
+export function updateState(updater: (prev: AppState) => AppState) {
+  writeState(updater(loadRaw()));
+}
+
+export function newId() {
+  return crypto.randomUUID();
+}
+
+export function addValue(entry: Omit<ValueEntry, "id" | "createdAt" | "updatedAt">) {
+  const now = new Date().toISOString();
+  updateState((s) => ({
+    ...s,
+    values: [
+      ...s.values,
+      { ...entry, id: newId(), createdAt: now, updatedAt: now },
+    ],
+  }));
+}
+
+export function updateValue(id: string, patch: Partial<ValueEntry>) {
+  updateState((s) => ({
+    ...s,
+    values: s.values.map((v) =>
+      v.id === id ? { ...v, ...patch, updatedAt: new Date().toISOString() } : v,
+    ),
+  }));
+}
+
+export function addGoal(entry: Omit<GoalEntry, "id" | "createdAt">) {
+  updateState((s) => ({
+    ...s,
+    goals: [...s.goals, { ...entry, id: newId(), createdAt: new Date().toISOString() }],
+  }));
+}
+
+export function updateGoal(id: string, patch: Partial<GoalEntry>) {
+  updateState((s) => ({
+    ...s,
+    goals: s.goals.map((g) => (g.id === id ? { ...g, ...patch } : g)),
+  }));
+}
+
+export function addAction(entry: Omit<ActionEntry, "id" | "createdAt">) {
+  updateState((s) => ({
+    ...s,
+    actions: [...s.actions, { ...entry, id: newId(), createdAt: new Date().toISOString() }],
+  }));
+}
+
+export function completeAction(id: string) {
+  updateState((s) => ({
+    ...s,
+    actions: s.actions.map((a) =>
+      a.id === id ? { ...a, completedAt: new Date().toISOString() } : a,
+    ),
+  }));
+}
+
+export function logExercise(exerciseId: string, ratings?: { hooked?: number; present?: number }) {
+  updateState((s) => ({
+    ...s,
+    exerciseLog: [
+      {
+        id: newId(),
+        exerciseId,
+        finishedAt: new Date().toISOString(),
+        ...ratings,
+      },
+      ...s.exerciseLog.slice(0, 49),
+    ],
+  }));
+}
+
+export function toggleFavoriteAnchor(id: string) {
+  updateState((s) => {
+    const set = new Set(s.preferences.favoriteAnchorIds);
+    if (set.has(id)) set.delete(id);
+    else set.add(id);
+    return {
+      ...s,
+      preferences: { ...s.preferences, favoriteAnchorIds: [...set] },
+    };
+  });
+}

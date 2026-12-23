@@ -1,58 +1,83 @@
 import Link from "next/link";
+import { ANCHOR_EXERCISES } from "@/content/exercises/anchors";
+import { HelpChooser } from "@/components/help-chooser";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
-const QUICK_PRACTICES = [
-  {
-    href: "/practice/body-scan",
-    title: "Body scan",
-    description: "Scan from toes to head with a moving line.",
-  },
-  {
-    href: "/practice/spotlight",
-    title: "Spotlight",
-    description: "Place a feeling in the light and widen the beam.",
-  },
-];
 
 export default function HelpPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex max-w-lg flex-1 flex-col gap-6 px-4 py-6">
+      <main className="mx-auto flex max-w-lg flex-col gap-6 px-4 py-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Help now</h1>
+          <h1 className="text-2xl font-semibold">Help now</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Grounding and acceptance practices you can use in a few minutes.
+            Grounding when you need it — pick a path or browse anchors.
           </p>
         </div>
-        <div className="flex flex-col gap-3">
-          {QUICK_PRACTICES.map((p) => (
-            <Card key={p.href}>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">{p.title}</CardTitle>
-                <CardDescription>{p.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link href={p.href} className={cn(buttonVariants({ size: "sm" }))}>
-                  Start
+        <HelpChooser />
+        <div>
+          <h2 className="mb-2 text-lg font-semibold">Quick acceptance</h2>
+          <div className="grid gap-2">
+            <Link href="/practice/body-scan" className={cn(buttonVariants({ variant: "secondary" }), "justify-start")}>
+              Body scan
+            </Link>
+            <Link href="/practice/spotlight" className={cn(buttonVariants({ variant: "secondary" }), "justify-start")}>
+              Spotlight on a feeling
+            </Link>
+          </div>
+        </div>
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-lg font-semibold">All anchors</h2>
+            <Link href="/help/anchor" className={cn(buttonVariants({ variant: "link", size: "sm" }), "px-0")}>
+              Full hub
+            </Link>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {ANCHOR_EXERCISES.map((m) => (
+              <li key={m.id}>
+                <Link href={`/practice/${m.id}`}>
+                  <Card>
+                    <CardHeader className="py-3">
+                      <AnchorRow title={m.title} duration={m.durationLabel} tags={m.tags} />
+                      <CardDescription className="text-xs">{m.description}</CardDescription>
+                    </CardHeader>
+                  </Card>
                 </Link>
-              </CardContent>
-            </Card>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>
           Back home
         </Link>
       </main>
     </>
+  );
+}
+
+function AnchorRow({
+  title,
+  duration,
+  tags,
+}: {
+  title: string;
+  duration: string;
+  tags?: string[];
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <CardTitle className="text-base">{title}</CardTitle>
+      <span className="text-xs text-muted-foreground">{duration}</span>
+      {tags?.map((t) => (
+        <Badge key={t} variant="outline">
+          {t}
+        </Badge>
+      ))}
+    </div>
   );
 }
