@@ -29,9 +29,7 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
 
   const { viewHeight, bodyTop, bodyBottom } = BODY_SCAN_SVG;
   const bodyHeight = bodyBottom - bodyTop;
-  const t = progress / 100;
-
-  const focusBandHeight = Math.max(14, 12 + t * 36 + (span / 100) * bodyHeight * 0.35);
+  const focusBandHeight = Math.max(14, (span / 100) * bodyHeight * 0.55);
   const focusBandY = Math.max(
     bodyTop,
     Math.min(bodyBottom - focusBandHeight, scanY - focusBandHeight / 2),
@@ -39,24 +37,16 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
 
   const scannedHeight = bodyBottom - scanY + 8;
 
-  /** Frame grows smoothly as the scan moves upward (toes = compact, head = roomier). */
-  const containerHeightPx = 228 + t * 112;
-  const figureScale = 0.92 + t * 0.12;
-
   return (
     <div className="flex flex-col gap-6">
       <div
-        className="relative mx-auto w-full max-w-[17.5rem] rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm transition-[height] duration-200 ease-out motion-reduce:transition-none"
-        style={{
-          height: `${containerHeightPx}px`,
-        }}
+        className="relative mx-auto aspect-[5/8] w-full max-w-[17.5rem] rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm"
         aria-label="Body scan illustration"
         role="img"
       >
         <svg
           viewBox={`0 0 200 ${viewHeight}`}
-          className="absolute inset-0 h-full w-full origin-center p-3 transition-transform duration-200 ease-out motion-reduce:transition-none"
-          style={{ transform: `scale(${figureScale})` }}
+          className="absolute inset-0 h-full w-full p-3"
           aria-hidden
         >
           <defs>
