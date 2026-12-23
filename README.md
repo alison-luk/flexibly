@@ -11,6 +11,21 @@ npm run dev
 
 Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
+### Automated smoke test (checks UI in a browser)
+
+```bash
+npm run build
+npm run start -- -H 127.0.0.1 -p 3847   # in another terminal
+npm run test:smoke:install               # once, downloads Chromium
+npm run test:smoke
+```
+
+Or one shot (reuses a server already on port 3847):
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:3847 npm run test:smoke
+```
+
 ## Features
 
 | Area | Routes |
