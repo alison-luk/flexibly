@@ -10,9 +10,12 @@ import {
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 
-/** Front-facing figure: head, torso, arms, legs (single clip + stroke). */
+/**
+ * Front-facing figure (head, neck, shoulders, torso, legs, feet).
+ * Single path for clip + fill.
+ */
 const BODY_SHAPE_PATH =
-  "M100 28c-20 0-34 14-34 34 0 10 5 18 12 24-14 6-22 18-24 34-6 2-14 8-16 18-4 18 2 36 12 48-8 14-12 32-12 52 0 10-2 18-6 24-6 8-10 20-10 34 0 16 8 28 20 36 4 22 22 38 48 38s44-16 48-38c12-8 20-20 20-36 0-14-4-26-10-34-4-6-6-14-6-24 0-20-4-38-12-52 10-12 16-30 12-48-2-10-10-16-16-18-2-16-10-28-24-34 7-6 12-14 12-24 0-20-14-34-34-34z";
+  "M100 26c-19 0-33 13-33 32 0 9 4 17 10 23v2c-18 5-28 20-30 38-8 4-15 12-17 24-5 26 3 52 18 66-6 12-10 26-10 42 0 11 3 21 8 29-5 8-8 18-8 29 0 18 10 32 26 40 3 20 19 34 46 34s43-14 46-34c16-8 26-22 26-40 0-11-3-21-8-29 5-8 8-18 8-29 0-16-4-30-10-42 15-14 23-40 18-66-2-12-9-20-17-24-2-18-12-33-30-38v-2c6-6 10-14 10-23 0-19-14-32-33-32z";
 
 type BodyScanSceneProps = {
   progress: number;
@@ -26,8 +29,9 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
 
   const { viewHeight, bodyTop, bodyBottom } = BODY_SCAN_SVG;
   const bodyHeight = bodyBottom - bodyTop;
+  const t = progress / 100;
 
-  const focusBandHeight = Math.max(12, (span / 100) * bodyHeight);
+  const focusBandHeight = Math.max(14, 12 + t * 36 + (span / 100) * bodyHeight * 0.35);
   const focusBandY = Math.max(
     bodyTop,
     Math.min(bodyBottom - focusBandHeight, scanY - focusBandHeight / 2),
@@ -35,24 +39,24 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
 
   const scannedHeight = bodyBottom - scanY + 8;
 
-  /** Outer frame grows subtly with the active region (feet = compact, chest/head = taller). */
-  const containerHeightPx = 220 + span * 2.8 + progress * 0.35;
-  const containerWidthRem = 11 + span * 0.12;
+  /** Frame grows smoothly as the scan moves upward (toes = compact, head = roomier). */
+  const containerHeightPx = 228 + t * 112;
+  const figureScale = 0.92 + t * 0.12;
 
   return (
     <div className="flex flex-col gap-6">
       <div
-        className="relative mx-auto w-full rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm transition-[height,width,max-width] duration-500 ease-out"
+        className="relative mx-auto w-full max-w-[17.5rem] rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm transition-[height] duration-200 ease-out motion-reduce:transition-none"
         style={{
           height: `${containerHeightPx}px`,
-          maxWidth: `${containerWidthRem}rem`,
         }}
         aria-label="Body scan illustration"
         role="img"
       >
         <svg
           viewBox={`0 0 200 ${viewHeight}`}
-          className="absolute inset-0 h-full w-full p-3"
+          className="absolute inset-0 h-full w-full origin-center p-3 transition-transform duration-200 ease-out motion-reduce:transition-none"
+          style={{ transform: `scale(${figureScale})` }}
           aria-hidden
         >
           <defs>
