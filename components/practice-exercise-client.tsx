@@ -32,6 +32,10 @@ export function PracticeExerciseClient({ id }: { id: string }) {
   const finishHref =
     exercise.category === "anchor" ? "/help" : exercise.category === "lesson" ? "/learn" : "/";
 
+  function handleFinish() {
+    router.push(finishHref);
+  }
+
   return (
     <div className="space-y-4">
       {(exercise.whenHelps || exercise.whatToExpect || exercise.whenNotWorking) && (
@@ -72,7 +76,7 @@ export function PracticeExerciseClient({ id }: { id: string }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ExercisePlayer exercise={exercise} onFinish={() => router.push(finishHref)} />
+          <ExercisePlayer exercise={exercise} onFinish={handleFinish} />
         </CardContent>
       </Card>
     </div>

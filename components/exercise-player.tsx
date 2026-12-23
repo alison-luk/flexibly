@@ -122,7 +122,8 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
     if (isLast) {
       const hooked = typeof fields.hooked === "number" ? fields.hooked : undefined;
       const present = typeof fields.present === "number" ? fields.present : undefined;
-      logExercise(exercise.id, { hooked, present });
+      const ratings = { hooked, present };
+      logExercise(exercise.id, ratings);
       onFinish?.();
       return;
     }
@@ -257,6 +258,11 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
       {step.type === "metaphorInteract" && (
         <div className="space-y-2">
           <p className="text-sm text-muted-foreground">{step.hint}</p>
+          {step.requiredAction && !metaphorDone[step.requiredAction] && (
+            <p className="text-xs font-medium text-primary">
+              Complete the scene above, then Continue.
+            </p>
+          )}
           <MetaphorPlayer
             metaphor={step.metaphor}
             requiredAction={step.requiredAction}

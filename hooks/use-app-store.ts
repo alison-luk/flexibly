@@ -1,19 +1,28 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { defaultState, readState } from "@/lib/store";
+import { readState, resetStoreSnapshotCache } from "@/lib/store";
 import type { AppState } from "@/lib/types";
 
+const STORAGE_KEY = "flexibly-app-v1";
+
 function getServerSnapshot(): AppState {
-  return defaultState();
+  return readState();
 }
 
 function subscribe(cb: () => void) {
-  window.addEventListener("flexibly-store", cb);
-  window.addEventListener("storage", cb);
+  const onLocal = () => cb();
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      resetStoreSnapshotCache();
+      cb();
+    }
+  };
+  window.addEventListener("flexibly-store", onLocal);
+  window.addEventListener("storage", onStorage);
   return () => {
-    window.removeEventListener("flexibly-store", cb);
-    window.removeEventListener("storage", cb);
+    window.removeEventListener("flexibly-store", onLocal);
+    window.removeEventListener("storage", onStorage);
   };
 }
 

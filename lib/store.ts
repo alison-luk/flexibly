@@ -2,7 +2,7 @@ import type { ActionEntry, AppState, GoalEntry, ValueEntry } from "@/lib/types";
 
 const STORAGE_KEY = "flexibly-app-v1";
 
-export const defaultState = (): AppState => ({
+const EMPTY_STATE: AppState = {
   profile: { safetyAcknowledged: false, onboardingDone: false },
   pathProgress: {},
   preferences: { favoriteAnchorIds: [] },
@@ -10,25 +10,55 @@ export const defaultState = (): AppState => ({
   goals: [],
   actions: [],
   exerciseLog: [],
-});
+};
+
+/** Fresh defaults (for merges). Prefer `readState()` for subscriptions. */
+export function defaultState(): AppState {
+  return {
+    ...EMPTY_STATE,
+    profile: { ...EMPTY_STATE.profile },
+    pathProgress: {},
+    preferences: { favoriteAnchorIds: [] },
+    values: [],
+    goals: [],
+    actions: [],
+    exerciseLog: [],
+  };
+}
+
+let snapshotCache: { raw: string | null; state: AppState } | null = null;
+
+export function resetStoreSnapshotCache() {
+  snapshotCache = null;
+}
 
 function loadRaw(): AppState {
-  if (typeof window === "undefined") return defaultState();
+  if (typeof window === "undefined") return EMPTY_STATE;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    return { ...defaultState(), ...JSON.parse(raw) } as AppState;
+    if (snapshotCache && snapshotCache.raw === raw) return snapshotCache.state;
+    if (!raw) {
+      snapshotCache = { raw: null, state: EMPTY_STATE };
+      return EMPTY_STATE;
+    }
+    const state = { ...defaultState(), ...JSON.parse(raw) } as AppState;
+    snapshotCache = { raw, state };
+    return state;
   } catch {
-    return defaultState();
+    snapshotCache = { raw: null, state: EMPTY_STATE };
+    return EMPTY_STATE;
   }
 }
 
+/** Stable reference for useSyncExternalStore until localStorage changes. */
 export function readState(): AppState {
   return loadRaw();
 }
 
 export function writeState(next: AppState) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  const raw = JSON.stringify(next);
+  localStorage.setItem(STORAGE_KEY, raw);
+  snapshotCache = { raw, state: next };
   window.dispatchEvent(new Event("flexibly-store"));
 }
 
