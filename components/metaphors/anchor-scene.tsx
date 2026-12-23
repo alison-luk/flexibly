@@ -22,7 +22,7 @@ export function AnchorScene({ dropped: controlled, onDrop }: Props) {
     <div className="flex flex-col gap-2">
       <svg
         viewBox="0 0 360 200"
-        className="h-48 w-full cursor-pointer rounded-lg bg-muted/50"
+        className="h-48 w-full cursor-pointer rounded-lg bg-gradient-to-b from-accent/50 to-muted/60"
         role="img"
         aria-label="Boat and anchor — tap to drop"
         onClick={drop}

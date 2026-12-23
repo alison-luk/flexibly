@@ -67,7 +67,11 @@ export function HomeDashboard() {
         <h2 className="mb-3 text-lg font-semibold">Practice scenes</h2>
         <div className="grid grid-cols-2 gap-2">
           {TILES.map((t) => (
-            <Link key={t.href} href={t.href} className="rounded-xl border bg-card p-3 hover:bg-muted/50">
+            <Link
+              key={t.href}
+              href={t.href}
+              className="rounded-xl border border-border/70 bg-gradient-to-br from-card to-accent/40 p-3 shadow-sm transition-colors hover:border-primary/25 hover:shadow-md"
+            >
               <p className="text-sm font-semibold">{t.title}</p>
               <p className="text-xs text-muted-foreground">{t.sub}</p>
             </Link>

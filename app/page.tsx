@@ -7,7 +7,7 @@ export default function HomePage() {
       <SiteHeader />
       <main className="mx-auto max-w-lg flex-1 px-4 py-6">
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Flexibly</h1>
+          <h1 className="text-3xl font-medium tracking-tight">Flexibly</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             ACT-inspired skills for psychological flexibility.
           </p>

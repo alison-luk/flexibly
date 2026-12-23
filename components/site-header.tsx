@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-10 border-b border-border/70 bg-gradient-to-r from-background/90 via-card/85 to-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-card/75">
       <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
-        <Link href="/" className="text-sm font-semibold tracking-tight">
+        <Link href="/" className="text-base font-semibold tracking-wide text-foreground/90">
           Flexibly
         </Link>
         <Link href="/help" className={cn(buttonVariants({ size: "sm" }))}>
