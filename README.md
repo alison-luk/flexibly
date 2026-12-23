@@ -2,14 +2,30 @@
 
 ACT-inspired self-help web app: interactive metaphors, anchor hub, learn path, and values on device.
 
-## Run locally
+## Review on your PC
 
-```bash
-npm install
-npm run dev
-```
+**Hosted (signed in to Grok Build):** confirm the publish proposal for **flexibly** in this agent chat if you have not already. Default access is **private** (only you). Open the app from the **Publish** flow or the app pill in Grok Build.
 
-Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
+**Run locally:**
+
+1. Install [Node.js](https://nodejs.org/) **20+** and git.
+2. Clone the repo (replace with your remote if you linked a repository):
+
+   ```bash
+   git clone https://origin.cursor.com/alisonmango/tmp-41f761d6d48fe921.git flexibly
+   cd flexibly
+   ```
+
+3. Install and start the dev server:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Open [http://127.0.0.1:3847](http://127.0.0.1:3847) in your browser.
+
+Production build on your machine: `npm run build` then `npm run start -- -H 127.0.0.1 -p 3847`.
 
 ## Features
 
