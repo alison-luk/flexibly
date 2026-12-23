@@ -1,8 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { readState } from "@/lib/store";
+import { defaultState, readState } from "@/lib/store";
 import type { AppState } from "@/lib/types";
+
+function getServerSnapshot(): AppState {
+  return defaultState();
+}
 
 function subscribe(cb: () => void) {
   window.addEventListener("flexibly-store", cb);
@@ -14,5 +18,5 @@ function subscribe(cb: () => void) {
 }
 
 export function useAppStore(): AppState {
-  return useSyncExternalStore(subscribe, readState, readState);
+  return useSyncExternalStore(subscribe, readState, getServerSnapshot);
 }
