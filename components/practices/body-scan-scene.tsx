@@ -40,7 +40,7 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
   return (
     <div className="flex flex-col gap-6">
       <div
-        className="relative mx-auto aspect-[5/8] w-full max-w-[17.5rem] rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm"
+        className="relative mx-auto h-[280px] w-full max-w-[17.5rem] shrink-0 rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm"
         aria-label="Body scan illustration"
         role="img"
       >
@@ -114,20 +114,19 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
             {Math.round(progress)}% toward head
           </text>
         </svg>
+      </div>
 
-        <div
-          className="pointer-events-none absolute bottom-3 left-1/2 max-w-[90%] -translate-x-1/2 rounded-full border border-primary/20 bg-card/90 px-3 py-1 text-center text-xs font-medium text-foreground shadow-sm transition-all duration-300"
-          aria-hidden
-        >
-          {region.label}
-        </div>
+      <div
+        className="min-h-[6.25rem] space-y-1.5 px-0.5"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p className="text-sm font-semibold text-foreground">{region.label}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{region.prompt}</p>
       </div>
 
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="body-scan-slider">Move the scan line (toes → head)</Label>
-          <span className="text-sm font-medium text-foreground">{region.label}</span>
-        </div>
+        <Label htmlFor="body-scan-slider">Move the scan line (toes → head)</Label>
         <Slider
           id="body-scan-slider"
           min={0}
@@ -137,7 +136,6 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
           onValueChange={(v) => onProgressChange(Array.isArray(v) ? v[0] : v)}
           aria-valuetext={`${region.label}`}
         />
-        <p className="text-sm leading-relaxed text-muted-foreground">{region.prompt}</p>
       </div>
     </div>
   );
