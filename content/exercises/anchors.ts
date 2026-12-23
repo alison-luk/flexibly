@@ -32,6 +32,9 @@ export const ANCHOR_EXERCISES: Exercise[] = [
     tags: ["Learn"],
     category: "anchor",
     metaphor: "anchor",
+    whenHelps: "Overwhelm, mind racing, or when you need a full reset.",
+    whatToExpect: "Three short phases — acknowledge, body connect, outward senses. A rating at the end.",
+    whenNotWorking: "Try a shorter anchor or troubleshooting for racing thoughts.",
     steps: anchorSteps({
       acknowledge:
         "Notice what your mind says and what sensations are here. Name them quietly: “I’m noticing…”",

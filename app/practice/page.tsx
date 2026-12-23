@@ -8,16 +8,20 @@ export default function PracticeLibraryPage() {
   const grouped = {
     anchor: ALL_EXERCISES.filter((e) => e.category === "anchor"),
     defusion: ALL_EXERCISES.filter((e) => e.category === "defusion"),
+    acceptance: ALL_EXERCISES.filter((e) => e.category === "acceptance"),
+    lessons: ALL_EXERCISES.filter((e) => e.category === "lesson" || e.category === "values"),
   };
 
   return (
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-lg flex-col gap-8 px-4 py-6">
+        <h1 className="text-2xl font-semibold">Practice library</h1>
         <PracticeSection title="Anchor" items={grouped.anchor} />
         <PracticeSection title="Defusion" items={grouped.defusion} />
+        <PracticeSection title="Acceptance" items={grouped.acceptance} />
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Acceptance</h2>
+          <h2 className="mb-3 text-lg font-semibold">Scenes</h2>
           <PracticeLinks
             items={[
               { id: "body-scan", title: "Body scan", href: "/practice/body-scan", duration: "~5 min" },
@@ -25,6 +29,7 @@ export default function PracticeLibraryPage() {
             ]}
           />
         </section>
+        <PracticeSection title="Learn exercises" items={grouped.lessons} />
       </main>
     </>
   );

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useState } from "react";
 import { DOMAIN_OPTIONS, type ValueEntry } from "@/lib/types";
-import { addValue } from "@/lib/store";
+import { addValue, setPinnedValue, updateValue } from "@/lib/store";
 import { useAppStore } from "@/hooks/use-app-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,11 +89,14 @@ function AddValueDialog() {
 }
 
 function ValueCard({ id }: { id: string }) {
-  const v = useAppStore().values.find((x: ValueEntry) => x.id === id);
+  const { values, preferences } = useAppStore();
+  const v = values.find((x: ValueEntry) => x.id === id);
+  const [editOpen, setEditOpen] = useState(false);
   if (!v) return null;
   const domain =
     DOMAIN_OPTIONS.find((d) => d.id === v.domainId)?.label ?? v.customDomainLabel ?? "Value";
   const gap = v.importance - v.alignmentToday;
+  const pinned = preferences.pinnedValueId === v.id;
 
   return (
     <Card>
@@ -101,10 +104,85 @@ function ValueCard({ id }: { id: string }) {
         <CardTitle className="text-base">{domain}</CardTitle>
         <p className="text-sm">{v.statement}</p>
       </CardHeader>
-      <CardContent className="text-xs text-muted-foreground">
-        Importance {v.importance}/10 · Lived {v.alignmentToday}/10 · Gap {gap}
+      <CardContent className="space-y-3">
+        <p className="text-xs text-muted-foreground">
+          Importance {v.importance}/10 · Lived {v.alignmentToday}/10 · Gap {gap}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" variant="secondary" onClick={() => setEditOpen(true)}>
+            Edit
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={pinned ? "default" : "outline"}
+            onClick={() => setPinnedValue(pinned ? undefined : v.id)}
+          >
+            {pinned ? "Pinned on home" : "Pin to home"}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={() => updateValue(v.id, { archived: true })}
+          >
+            Archive
+          </Button>
+        </div>
       </CardContent>
+      <EditValueDialog value={v} open={editOpen} onOpenChange={setEditOpen} />
     </Card>
+  );
+}
+
+function EditValueDialog({
+  value,
+  open,
+  onOpenChange,
+}: {
+  value: ValueEntry;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+}) {
+  const [domainId, setDomainId] = useState(value.domainId);
+  const [customDomainLabel, setCustomDomain] = useState(value.customDomainLabel ?? "");
+  const [statement, setStatement] = useState(value.statement);
+  const [importance, setImportance] = useState(value.importance);
+  const [alignment, setAlignment] = useState(value.alignmentToday);
+
+  function save() {
+    if (!statement.trim()) return;
+    updateValue(value.id, {
+      domainId,
+      customDomainLabel: domainId === "other" ? customDomainLabel : undefined,
+      statement: statement.trim(),
+      importance,
+      alignmentToday: alignment,
+    });
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Edit value</DialogTitle>
+        </DialogHeader>
+        <ValueFormFields
+          domainId={domainId}
+          setDomainId={setDomainId}
+          customDomainLabel={customDomainLabel}
+          setCustomDomain={setCustomDomain}
+          statement={statement}
+          setStatement={setStatement}
+          importance={importance}
+          setImportance={setImportance}
+          alignment={alignment}
+          setAlignment={setAlignment}
+          onSave={save}
+        />
+      </DialogContent>
+    </Dialog>
   );
 }
 

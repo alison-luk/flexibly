@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DataBackup } from "@/components/data-backup";
 import { cn } from "@/lib/utils";
 
 export default function ResourcesPage() {
@@ -32,8 +33,9 @@ export default function ResourcesPage() {
           <CardHeader>
             <CardTitle className="text-base">Your data</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            Values, goals, and practice notes are stored only in this browser on your device.
+          <CardContent className="space-y-4 text-sm text-muted-foreground">
+            <p>Values, goals, and practice notes are stored only in this browser on your device.</p>
+            <DataBackup />
           </CardContent>
         </Card>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ANCHOR_EXERCISES } from "@/content/exercises/anchors";
 import { HelpChooser } from "@/components/help-chooser";
+import { HelpFavorites, HelpRecentlyHelped } from "@/components/help-extras";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +20,25 @@ export default function HelpPage() {
           </p>
         </div>
         <HelpChooser />
+        <div>
+          <h2 className="mb-2 text-lg font-semibold">Favorites</h2>
+          <HelpFavorites />
+        </div>
+        <div>
+          <h2 className="mb-2 text-lg font-semibold">Recently helped</h2>
+          <HelpRecentlyHelped />
+        </div>
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="text-lg font-semibold">Troubleshooting</h2>
+            <Link href="/help/troubleshooting" className={cn(buttonVariants({ variant: "link", size: "sm" }), "px-0")}>
+              View all
+            </Link>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Stuck? Browse gentle pivots when a practice isn&apos;t landing.
+          </p>
+        </div>
         <div>
           <h2 className="mb-2 text-lg font-semibold">Quick acceptance</h2>
           <div className="grid gap-2">

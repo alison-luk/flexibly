@@ -29,17 +29,52 @@ export function PracticeExerciseClient({ id }: { id: string }) {
     );
   }
 
+  const finishHref =
+    exercise.category === "anchor" ? "/help" : exercise.category === "lesson" ? "/learn" : "/";
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{exercise.title}</CardTitle>
-        <CardDescription>
-          {exercise.durationLabel} · {exercise.description}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ExercisePlayer exercise={exercise} onFinish={() => router.push("/")} />
-      </CardContent>
-    </Card>
+    <div className="space-y-4">
+      {(exercise.whenHelps || exercise.whatToExpect || exercise.whenNotWorking) && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Before you start</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm text-muted-foreground">
+            {exercise.whenHelps && (
+              <p>
+                <span className="font-medium text-foreground">When this helps: </span>
+                {exercise.whenHelps}
+              </p>
+            )}
+            {exercise.whatToExpect && (
+              <p>
+                <span className="font-medium text-foreground">What to expect: </span>
+                {exercise.whatToExpect}
+              </p>
+            )}
+            {exercise.whenNotWorking && (
+              <p>
+                <span className="font-medium text-foreground">If it&apos;s not working: </span>
+                {exercise.whenNotWorking}{" "}
+                <Link href="/help/troubleshooting" className="underline">
+                  Troubleshooting
+                </Link>
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      )}
+      <Card>
+        <CardHeader>
+          <CardTitle>{exercise.title}</CardTitle>
+          <CardDescription>
+            {exercise.durationLabel} · {exercise.description}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ExercisePlayer exercise={exercise} onFinish={() => router.push(finishHref)} />
+        </CardContent>
+      </Card>
+    </div>
   );
 }

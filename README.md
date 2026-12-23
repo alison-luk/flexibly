@@ -30,13 +30,14 @@ PLAYWRIGHT_BASE_URL=http://127.0.0.1:3847 npm run test:smoke
 
 | Area | Routes |
 |------|--------|
+| First-time welcome | `/welcome` |
 | Home dashboard | `/` |
-| Help now + anchor chooser | `/help`, `/help/anchor` |
+| Help now + anchor chooser | `/help`, `/help/anchor`, `/help/troubleshooting` |
 | Practice library | `/practice`, `/practice/[id]` |
 | Body scan & spotlight | `/practice/body-scan`, `/practice/spotlight` |
-| Learn path (6 lessons) | `/learn`, `/learn/[slug]` |
+| Learn path (6 lessons) + guided exercises | `/learn`, `/learn/[slug]` |
 | Values, goals, actions | `/values`, `/goals`, `/actions` |
-| Safety & disclaimer | `/resources` |
+| Safety, backup import/export | `/resources` |
 
 **Interactive scenes:** drop anchor, fish/stream, radio, TV, cars-at-window, body scan line, spotlight stage.
 

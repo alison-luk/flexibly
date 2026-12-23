@@ -35,11 +35,11 @@ export function LearnLessonClient({ slug }: { slug: string }) {
       </Card>
       {module.slug === "acceptance" && (
         <div className="grid gap-2">
-          <Link href="/practice/body-scan" className={cn(buttonVariants())}>
-            Try body scan
+          <Link href="/practice/body-scan" className={cn(buttonVariants({ variant: "secondary" }))}>
+            Body scan scene
           </Link>
           <Link href="/practice/spotlight" className={cn(buttonVariants({ variant: "secondary" }))}>
-            Try spotlight
+            Spotlight scene
           </Link>
         </div>
       )}

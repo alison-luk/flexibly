@@ -109,6 +109,35 @@ export function logExercise(exerciseId: string, ratings?: { hooked?: number; pre
   }));
 }
 
+export function completeOnboarding(safetyAcknowledged: boolean) {
+  updateState((s) => ({
+    ...s,
+    profile: { ...s.profile, onboardingDone: true, safetyAcknowledged },
+  }));
+}
+
+export function setPinnedValue(id: string | undefined) {
+  updateState((s) => ({
+    ...s,
+    preferences: { ...s.preferences, pinnedValueId: id },
+  }));
+}
+
+export function exportStateJson(): string {
+  return JSON.stringify(loadRaw(), null, 2);
+}
+
+export function importStateJson(raw: string): boolean {
+  try {
+    const parsed = JSON.parse(raw) as AppState;
+    if (!parsed.profile || !Array.isArray(parsed.values)) return false;
+    writeState({ ...defaultState(), ...parsed });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function toggleFavoriteAnchor(id: string) {
   updateState((s) => {
     const set = new Set(s.preferences.favoriteAnchorIds);

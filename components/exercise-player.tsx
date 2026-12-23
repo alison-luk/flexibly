@@ -1,14 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Exercise, MetaphorAction } from "@/lib/types";
+import type { Exercise, ExerciseStep, MetaphorAction } from "@/lib/types";
 import { MetaphorPlayer } from "@/components/metaphors/metaphor-player";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { logExercise } from "@/lib/store";
+import { Checkbox } from "@/components/ui/checkbox";
+import { addAction, addGoal, addValue, logExercise, readState } from "@/lib/store";
 
 type Props = {
   exercise: Exercise;
@@ -17,7 +18,7 @@ type Props = {
 
 export function ExercisePlayer({ exercise, onFinish }: Props) {
   const [stepIndex, setStepIndex] = useState(0);
-  const [fields, setFields] = useState<Record<string, string | number>>({});
+  const [fields, setFields] = useState<Record<string, string | number | string[]>>({});
   const [metaphorDone, setMetaphorDone] = useState<Partial<Record<MetaphorAction, boolean>>>({});
   const [timerLeft, setTimerLeft] = useState<number | null>(null);
 
@@ -25,17 +26,99 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
   const isLast = stepIndex >= exercise.steps.length - 1;
 
   const canContinue = useMemo(() => {
-    if (!step || step.type !== "metaphorInteract" || !step.requiredAction) return true;
-    return Boolean(metaphorDone[step.requiredAction]);
-  }, [step, metaphorDone]);
+    if (!step) return true;
+    if (step.type === "metaphorInteract" && step.requiredAction) {
+      return Boolean(metaphorDone[step.requiredAction]);
+    }
+    if (step.type === "timer" && timerLeft !== null && timerLeft > 0) return false;
+    if (step.type === "input") {
+      return String(fields[step.field] ?? "").trim().length > 0;
+    }
+    if (step.type === "saveValue") {
+      return String(fields[step.statementField] ?? "").trim().length > 0;
+    }
+    if (step.type === "saveAction") {
+      return (
+        String(fields[step.titleField] ?? "").trim().length > 0 &&
+        readState().values.some((v) => !v.archived)
+      );
+    }
+    if (step.type === "saveGoal") {
+      return String(fields[step.titleField] ?? "").trim().length > 0;
+    }
+    return true;
+  }, [step, metaphorDone, timerLeft, fields]);
 
-  function setField(key: string, value: string | number) {
+  function setField(key: string, value: string | number | string[]) {
     setFields((f) => ({ ...f, [key]: value }));
   }
 
+  function toggleChecklist(field: string, value: string, checked: boolean) {
+    const prev = fields[field];
+    const list = Array.isArray(prev) ? [...prev] : [];
+    if (checked && !list.includes(value)) list.push(value);
+    if (!checked) {
+      const i = list.indexOf(value);
+      if (i >= 0) list.splice(i, 1);
+    }
+    setField(field, list);
+  }
+
+  function runSaveStep(s: ExerciseStep) {
+    if (s.type === "saveValue") {
+      const statement = String(fields[s.statementField] ?? "").trim();
+      if (!statement) return false;
+      const domainId = s.domainField
+        ? String(fields[s.domainField] ?? "relationships")
+        : "relationships";
+      addValue({
+        domainId,
+        statement,
+        importance: s.importanceField
+          ? Number(fields[s.importanceField] ?? 8)
+          : 8,
+        alignmentToday: s.alignmentField
+          ? Number(fields[s.alignmentField] ?? 5)
+          : 5,
+      });
+      return true;
+    }
+    if (s.type === "saveGoal") {
+      const title = String(fields[s.titleField] ?? "").trim();
+      if (!title) return false;
+      const state = readState();
+      const valueId = s.valueIdField
+        ? String(fields[s.valueIdField] ?? "")
+        : s.useLatestValue
+          ? [...state.values].reverse().find((v) => !v.archived)?.id
+          : state.values[0]?.id;
+      if (!valueId) return false;
+      addGoal({ valueId, title, status: "active" });
+      return true;
+    }
+    if (s.type === "saveAction") {
+      const title = String(fields[s.titleField] ?? "").trim();
+      if (!title) return false;
+      const state = readState();
+      const valueId = s.useLatestValue
+        ? [...state.values].reverse().find((v) => !v.archived)?.id
+        : state.values.find((v) => !v.archived)?.id;
+      if (!valueId) return false;
+      addAction({ valueId, title, dueToday: s.dueToday ?? false });
+      return true;
+    }
+    return true;
+  }
+
   function next() {
-    if (step?.type === "timer" && timerLeft !== null && timerLeft > 0) return;
-    if (!canContinue) return;
+    if (!step || !canContinue) return;
+    if (
+      step.type === "saveValue" ||
+      step.type === "saveGoal" ||
+      step.type === "saveAction"
+    ) {
+      if (!runSaveStep(step)) return;
+    }
     if (isLast) {
       const hooked = typeof fields.hooked === "number" ? fields.hooked : undefined;
       const present = typeof fields.present === "number" ? fields.present : undefined;
@@ -114,7 +197,9 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
               setField(step.field, Array.isArray(v) ? v[0] : v)
             }
           />
-          <p className="text-sm font-medium">{fields[step.field] ?? 5} / {step.max ?? 10}</p>
+          <p className="text-sm font-medium">
+            {fields[step.field] ?? 5} / {step.max ?? 10}
+          </p>
         </div>
       )}
 
@@ -133,6 +218,29 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
               </Button>
             ))}
           </div>
+        </div>
+      )}
+
+      {step.type === "checklist" && (
+        <div className="space-y-3">
+          <Label>{step.label}</Label>
+          <ul className="space-y-2">
+            {step.options.map((o) => {
+              const raw = fields[step.field];
+              const selected = Array.isArray(raw) ? raw.includes(o.value) : false;
+              return (
+                <li key={o.value} className="flex items-center gap-2">
+                  <Checkbox
+                    checked={selected}
+                    onCheckedChange={(c) =>
+                      toggleChecklist(step.field, o.value, c === true)
+                    }
+                  />
+                  <span className="text-sm">{o.label}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
 
@@ -157,6 +265,12 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
             }
           />
         </div>
+      )}
+
+      {(step.type === "saveValue" || step.type === "saveGoal" || step.type === "saveAction") && (
+        <p className="text-sm text-muted-foreground">
+          Tap continue to save to your device.
+        </p>
       )}
 
       <div className="flex gap-2">

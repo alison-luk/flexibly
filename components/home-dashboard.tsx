@@ -15,13 +15,30 @@ const TILES = [
 ] as const;
 
 export function HomeDashboard() {
-  const { actions, pathProgress, profile } = useAppStore();
+  const { actions, pathProgress, profile, values, preferences } = useAppStore();
   const nextAction = actions.find((a: ActionEntry) => !a.completedAt);
   const nextLesson =
     LEARN_MODULES.find((m) => !pathProgress[m.slug]) ?? LEARN_MODULES[0];
+  const pinned = values.find(
+    (v) => v.id === preferences.pinnedValueId && !v.archived,
+  );
 
   return (
     <div className="flex flex-col gap-6">
+      {pinned && (
+        <Card>
+          <CardHeader>
+            <p className="text-xs font-medium uppercase text-muted-foreground">Pinned value</p>
+            <CardTitle className="text-lg leading-snug">{pinned.statement}</CardTitle>
+            <CardDescription>
+              <Link href="/values" className="underline underline-offset-2">
+                Edit values
+              </Link>
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      )}
+
       {nextAction && (
         <Card>
           <CardHeader>

@@ -36,7 +36,32 @@ export type ExerciseStep =
       hint: string;
       requiredAction?: MetaphorAction;
     }
-  | { type: "rating"; field: string; label: string; min?: number; max?: number };
+  | { type: "rating"; field: string; label: string; min?: number; max?: number }
+  | {
+      type: "checklist";
+      field: string;
+      label: string;
+      options: { value: string; label: string }[];
+    }
+  | {
+      type: "saveValue";
+      statementField: string;
+      domainField?: string;
+      importanceField?: string;
+      alignmentField?: string;
+    }
+  | {
+      type: "saveGoal";
+      titleField: string;
+      valueIdField?: string;
+      useLatestValue?: boolean;
+    }
+  | {
+      type: "saveAction";
+      titleField: string;
+      useLatestValue?: boolean;
+      dueToday?: boolean;
+    };
 
 export type Exercise = {
   id: string;
@@ -47,6 +72,9 @@ export type Exercise = {
   metaphor?: MetaphorId;
   category: "anchor" | "defusion" | "acceptance" | "values" | "lesson";
   steps: ExerciseStep[];
+  whenHelps?: string;
+  whatToExpect?: string;
+  whenNotWorking?: string;
 };
 
 export type LearnModule = {
