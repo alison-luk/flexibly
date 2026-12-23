@@ -22,6 +22,10 @@ type BodyScanSceneProps = {
   onProgressChange: (value: number) => void;
 };
 
+/** Locked layout heights — region copy wraps inside without shifting the card. */
+const FIGURE_FRAME_CLASS = "h-[280px] w-[17.5rem] max-w-full";
+const REGION_COPY_HEIGHT_CLASS = "h-[5.75rem]";
+
 export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps) {
   const scanY = useMemo(() => scanYForProgress(progress), [progress]);
   const region = useMemo(() => regionForProgress(progress), [progress]);
@@ -38,9 +42,9 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
   const scannedHeight = bodyBottom - scanY + 8;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[17.5rem] flex-col gap-5">
       <div
-        className="relative mx-auto h-[280px] w-full max-w-[17.5rem] shrink-0 rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm"
+        className={`relative mx-auto shrink-0 overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm ${FIGURE_FRAME_CLASS}`}
         aria-label="Body scan illustration"
         role="img"
       >
@@ -90,7 +94,6 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
             rx={focusBandHeight / 3}
             clipPath="url(#bodyScanShape)"
             fill="url(#focusBandFill)"
-            className="transition-all duration-300 ease-out"
           />
 
           <line
@@ -117,16 +120,18 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
       </div>
 
       <div
-        className="min-h-[6.25rem] space-y-1.5 px-0.5"
+        className={`${REGION_COPY_HEIGHT_CLASS} shrink-0 space-y-1 overflow-hidden px-0.5`}
         aria-live="polite"
         aria-atomic="true"
       >
-        <p className="text-sm font-semibold text-foreground">{region.label}</p>
-        <p className="text-sm leading-relaxed text-muted-foreground">{region.prompt}</p>
+        <p className="line-clamp-1 text-sm font-semibold text-foreground">{region.label}</p>
+        <p className="line-clamp-3 text-sm leading-snug text-muted-foreground">{region.prompt}</p>
       </div>
 
-      <div className="space-y-3">
-        <Label htmlFor="body-scan-slider">Move the scan line (toes → head)</Label>
+      <div className="flex h-[4.25rem] shrink-0 flex-col justify-center gap-3">
+        <Label htmlFor="body-scan-slider" className="line-clamp-2 leading-snug">
+          Move the scan line (toes → head)
+        </Label>
         <Slider
           id="body-scan-slider"
           min={0}

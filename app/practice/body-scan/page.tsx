@@ -29,7 +29,7 @@ export default function BodyScanPage() {
               relax on command.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="min-h-[28.5rem]">
             <BodyScanScene progress={progress} onProgressChange={setProgress} />
           </CardContent>
         </Card>
