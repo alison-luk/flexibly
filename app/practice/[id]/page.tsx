@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ALL_EXERCISES } from "@/content/exercises";
 import { PracticeExerciseClient } from "@/components/practice-exercise-client";
 import { SiteHeader } from "@/components/site-header";
@@ -16,7 +17,9 @@ export default async function PracticeByIdPage({
     <>
       <SiteHeader />
       <main className="mx-auto max-w-lg flex-1 px-4 py-6">
-        <PracticeExerciseClient id={id} />
+        <Suspense fallback={<p className="text-sm text-muted-foreground">Loading practice…</p>}>
+          <PracticeExerciseClient id={id} />
+        </Suspense>
       </main>
     </>
   );

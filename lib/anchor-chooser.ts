@@ -7,12 +7,8 @@ export type SituationChoice =
   | "racing"
   | "sleep";
 
-export function recommendAnchor(time: TimeChoice, situation: SituationChoice): string {
-  if (time === "30s" || situation === "public") return "anchor-brief";
-  if (situation === "anxiety" || situation === "racing") return "anchor-feet-floor";
-  if (situation === "numb") return "anchor-touch";
-  if (situation === "sleep") return "anchor-breath-notice";
-  if (time === "5min") return "anchor-full";
-  if (situation === "alone") return "anchor-five-senses";
-  return "anchor-discreet";
+import { ANCHOR_EXERCISE_ID } from "@/content/exercises/anchors";
+
+export function recommendAnchor(_time: TimeChoice, _situation: SituationChoice): string {
+  return ANCHOR_EXERCISE_ID;
 }

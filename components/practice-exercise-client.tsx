@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getExercise } from "@/content/exercises";
 import { ExercisePlayer } from "@/components/exercise-player";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,6 +17,14 @@ import { cn } from "@/lib/utils";
 
 export function PracticeExerciseClient({ id }: { id: string }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const run = searchParams.get("run");
+  const [playerKey, setPlayerKey] = useState(
+    () => run ?? `${id}-${typeof window !== "undefined" ? Date.now() : "0"}`,
+  );
+  useEffect(() => {
+    if (run) setPlayerKey(run);
+  }, [run]);
   const exercise = getExercise(id);
 
   if (!exercise) {
@@ -76,7 +85,7 @@ export function PracticeExerciseClient({ id }: { id: string }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ExercisePlayer exercise={exercise} onFinish={handleFinish} />
+          <ExercisePlayer key={playerKey} exercise={exercise} onFinish={handleFinish} />
         </CardContent>
       </Card>
     </div>

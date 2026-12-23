@@ -25,6 +25,13 @@ export type ExerciseStep =
     }
   | { type: "timer"; seconds: number; label: string }
   | {
+      type: "anchorTimer";
+      title?: string;
+      body: string;
+      seconds: number;
+      label: string;
+    }
+  | {
       type: "choice";
       field: string;
       label: string;

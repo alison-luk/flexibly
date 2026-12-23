@@ -40,7 +40,7 @@ export const LEARN_MODULES: LearnModule[] = [
     title: "Be here",
     summary: "Drop anchor and arrive.",
     metaphor: "anchor",
-    exerciseId: "anchor-full",
+    exerciseId: "anchor",
     body: [
       "Present-moment skills ground you when the mind time-travels.",
       "Drop anchor: acknowledge, connect with body, engage with the world.",

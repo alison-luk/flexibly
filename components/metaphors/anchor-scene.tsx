@@ -10,7 +10,7 @@ type Props = {
 
 export function AnchorScene({ dropped: controlled, onDrop }: Props) {
   const [internal, setInternal] = useState(false);
-  const dropped = controlled ?? internal;
+  const dropped = controlled !== undefined ? controlled : internal;
   const dropY = dropped ? 120 : 40;
 
   function drop() {

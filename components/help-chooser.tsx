@@ -63,9 +63,11 @@ export function HelpChooser() {
       <Button
         type="button"
         className="w-full"
-        onClick={() => router.push(`/practice/${recommendAnchor(time, situation)}`)}
+        onClick={() =>
+          router.push(`/practice/${recommendAnchor(time, situation)}?run=${Date.now()}`)
+        }
       >
-        Start recommended anchor
+        Drop anchor
       </Button>
     </div>
   );

@@ -4,7 +4,6 @@ import { HelpChooser } from "@/components/help-chooser";
 import { HelpFavorites, HelpRecentlyHelped } from "@/components/help-extras";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -51,53 +50,22 @@ export default function HelpPage() {
           </div>
         </div>
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">All anchors</h2>
-            <Link href="/help/anchor" className={cn(buttonVariants({ variant: "link", size: "sm" }), "px-0")}>
-              Full hub
-            </Link>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {ANCHOR_EXERCISES.map((m) => (
-              <li key={m.id}>
-                <Link href={`/practice/${m.id}`}>
-                  <Card>
-                    <CardHeader className="py-3">
-                      <AnchorRow title={m.title} duration={m.durationLabel} tags={m.tags} />
-                      <CardDescription className="text-xs">{m.description}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h2 className="mb-2 text-lg font-semibold">Drop anchor</h2>
+          <Link href="/practice/anchor">
+            <Card>
+              <CardHeader className="py-3">
+                <CardTitle className="text-base">Open guided anchor</CardTitle>
+                <CardDescription className="text-xs">
+                  {ANCHOR_EXERCISES[0]?.description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         </div>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>
           Back home
         </Link>
       </main>
     </>
-  );
-}
-
-function AnchorRow({
-  title,
-  duration,
-  tags,
-}: {
-  title: string;
-  duration: string;
-  tags?: string[];
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <CardTitle className="text-base">{title}</CardTitle>
-      <span className="text-xs text-muted-foreground">{duration}</span>
-      {tags?.map((t) => (
-        <Badge key={t} variant="outline">
-          {t}
-        </Badge>
-      ))}
-    </div>
   );
 }

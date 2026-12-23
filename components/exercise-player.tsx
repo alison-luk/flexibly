@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { AnchorScene } from "@/components/metaphors/anchor-scene";
 import type { Exercise, ExerciseStep, MetaphorAction } from "@/lib/types";
 import { MetaphorPlayer } from "@/components/metaphors/metaphor-player";
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,14 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
   const [fields, setFields] = useState<Record<string, string | number | string[]>>({});
   const [metaphorDone, setMetaphorDone] = useState<Partial<Record<MetaphorAction, boolean>>>({});
   const [timerLeft, setTimerLeft] = useState<number | null>(null);
+  const [anchorDropped, setAnchorDropped] = useState(false);
 
   const step = exercise.steps[stepIndex];
+
+  useEffect(() => {
+    setTimerLeft(null);
+    setAnchorDropped(false);
+  }, [stepIndex]);
   const isLast = stepIndex >= exercise.steps.length - 1;
 
   const canContinue = useMemo(() => {
@@ -31,6 +38,7 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
       return Boolean(metaphorDone[step.requiredAction]);
     }
     if (step.type === "timer" && timerLeft !== null && timerLeft > 0) return false;
+    if (step.type === "anchorTimer") return timerLeft === 0;
     if (step.type === "input") {
       return String(fields[step.field] ?? "").trim().length > 0;
     }
@@ -128,12 +136,10 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
       return;
     }
     setStepIndex((i) => i + 1);
-    setTimerLeft(null);
   }
 
   function back() {
     setStepIndex((i) => Math.max(0, i - 1));
-    setTimerLeft(null);
   }
 
   if (!step) return null;
@@ -253,6 +259,34 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
           onStart={() => setTimerLeft(step.seconds)}
           onTick={setTimerLeft}
         />
+      )}
+
+      {step.type === "anchorTimer" && (
+        <div className="space-y-4">
+          {step.title && <h3 className="font-semibold">{step.title}</h3>}
+          <p className="text-sm leading-relaxed">{step.body}</p>
+          <AnchorScene
+            dropped={anchorDropped}
+            onDrop={() => setAnchorDropped(true)}
+          />
+          <p className="text-xs text-muted-foreground">
+            Start the timer when you are ready — the anchor drops as you begin.
+          </p>
+          <TimerStep
+            seconds={step.seconds}
+            label={step.label}
+            timerLeft={timerLeft}
+            onStart={() => {
+              setAnchorDropped(true);
+              setMetaphorDone((m) => ({ ...m, "drop-anchor": true }));
+              setTimerLeft(step.seconds);
+            }}
+            onTick={setTimerLeft}
+          />
+          {timerLeft !== null && timerLeft > 0 && (
+            <p className="text-xs font-medium text-primary">Timer running… Continue when it ends.</p>
+          )}
+        </div>
       )}
 
       {step.type === "metaphorInteract" && (
