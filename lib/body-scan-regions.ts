@@ -58,3 +58,20 @@ export function regionForProgress(progress: number): BodyScanRegion {
     BODY_SCAN_REGIONS[BODY_SCAN_REGIONS.length - 1]
   );
 }
+
+export function regionSpanPercent(region: BodyScanRegion): number {
+  return region.max - region.min;
+}
+
+/** Vertical span of the body in SVG units (toes → crown). */
+export const BODY_SCAN_SVG = {
+  viewHeight: 380,
+  bodyTop: 36,
+  bodyBottom: 348,
+} as const;
+
+export function scanYForProgress(progress: number): number {
+  const t = Math.max(0, Math.min(100, progress)) / 100;
+  const { bodyTop, bodyBottom } = BODY_SCAN_SVG;
+  return bodyBottom - t * (bodyBottom - bodyTop);
+}
