@@ -4,17 +4,22 @@ ACT-inspired self-help web app: interactive metaphors, anchor hub, learn path, a
 
 ## GitHub (`alison-luk`)
 
-Source of truth in Grok Build is still **Origin**; mirror to GitHub with:
+Push to [github.com/alison-luk/flexibly](https://github.com/alison-luk/flexibly).
 
-1. Create an empty repo (no README): [new repository **flexibly**](https://github.com/new?name=flexibly&owner=alison-luk&description=ACT-inspired+self-help+web+app&private=true) under **alison-luk** (private matches your other projects).
-2. Clone or open this project, then push:
+**If `git clone` from Origin fails on your PC** (`origin auth login` / token errors), use a **git bundle** (no Origin account on your machine):
+
+1. Download `flexibly-main.bundle` from this Cloud Agent run (Artifacts on the agent page).
+2. In Git Bash or PowerShell:
 
    ```bash
-   git remote add github https://github.com/alison-luk/flexibly.git   # once
-   git push -u github main
+   cd C:\Users\...\Documents\Code
+   git clone flexibly-main.bundle flexibly
+   cd flexibly
+   git remote add origin https://github.com/alison-luk/flexibly.git
+   git push -u origin main
    ```
 
-   Or run `./scripts/push-to-github.sh` from the repo root after `chmod +x scripts/push-to-github.sh`.
+**If you use Origin on your PC:** run `origin auth login`, then clone `https://origin.cursor.com/alisonmango/tmp-41f761d6d48fe921.git`, add the GitHub remote, and `git push -u github main`. Or run `./scripts/push-to-github.sh`.
 
 Clone from GitHub after the first push:
 
