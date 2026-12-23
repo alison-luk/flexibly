@@ -1,6 +1,6 @@
 # Flexibly
 
-ACT-inspired self-help web app with interactive practices (body scan, spotlight, and more).
+ACT-inspired self-help web app: interactive metaphors, anchor hub, learn path, and values on device.
 
 ## Run locally
 
@@ -11,11 +11,22 @@ npm run dev
 
 Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
-## Practices
+## Features
 
-- **Body scan** (`/practice/body-scan`) — Move a scan line from toes to head on a body silhouette; prompts change per region.
-- **Spotlight** (`/practice/spotlight`) — Type a feeling and widen the stage light to “make room” around it.
+| Area | Routes |
+|------|--------|
+| Home dashboard | `/` |
+| Help now + anchor chooser | `/help`, `/help/anchor` |
+| Practice library | `/practice`, `/practice/[id]` |
+| Body scan & spotlight | `/practice/body-scan`, `/practice/spotlight` |
+| Learn path (6 lessons) | `/learn`, `/learn/[slug]` |
+| Values, goals, actions | `/values`, `/goals`, `/actions` |
+| Safety & disclaimer | `/resources` |
+
+**Interactive scenes:** drop anchor, fish/stream, radio, TV, cars-at-window, body scan line, spotlight stage.
+
+**Data:** values, goals, actions, and progress persist in `localStorage` in your browser only.
 
 ## Disclaimer
 
-This app is educational support, not therapy or crisis care. If you are in danger or need urgent help, contact local emergency services or a crisis line in your country.
+Not therapy or crisis care. See `/resources` for safety information.
