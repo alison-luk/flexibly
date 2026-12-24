@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneFrame } from "@/components/scene-frame";
 import { useCallback, useState } from "react";
 
 type Props = { onRelease?: () => void };
@@ -82,17 +83,17 @@ export function CarsWindowScene({ onRelease }: Props) {
 
   return (
     <div className="space-y-2">
-      <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-b from-muted/40 to-card shadow-sm">
+      <SceneFrame layoutClassName="aspect-[18/10] w-full">
         <svg
           viewBox="0 0 360 200"
-          className="aspect-[18/10] h-auto w-full"
+          className="absolute inset-0 h-full w-full"
           role="img"
           aria-label="Room window with traffic passing outside"
         >
           <defs>
             <linearGradient id="carsSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.55} />
-              <stop offset="100%" stopColor="var(--muted)" stopOpacity={0.25} />
+              <stop offset="0%" stopColor="oklch(0.88 0.1 240)" stopOpacity={0.85} />
+              <stop offset="100%" stopColor="oklch(0.82 0.06 275)" stopOpacity={0.5} />
             </linearGradient>
             <clipPath id="carsWindowGlass">
               <rect x={62} y={42} width={236} height={88} rx={2} />
@@ -159,7 +160,7 @@ export function CarsWindowScene({ onRelease }: Props) {
             You stay inside — traffic passes outside
           </text>
         </svg>
-      </div>
+      </SceneFrame>
       <p className="text-center text-sm text-muted-foreground">
         Tap to label a thought, tap again to let the car pass.
       </p>

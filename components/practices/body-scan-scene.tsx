@@ -44,7 +44,7 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
   return (
     <div className="mx-auto flex w-full max-w-[17.5rem] flex-col gap-5">
       <div
-        className={`relative mx-auto shrink-0 overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-b from-card to-accent/30 shadow-sm ${FIGURE_FRAME_CLASS}`}
+        className={`aura-scene-canvas relative mx-auto shrink-0 ${FIGURE_FRAME_CLASS}`}
         aria-label="Body scan illustration"
         role="img"
       >
@@ -70,9 +70,8 @@ export function BodyScanScene({ progress, onProgressChange }: BodyScanSceneProps
 
           <path
             d={BODY_SHAPE_PATH}
-            fill="var(--muted)"
-            fillOpacity={0.55}
-            stroke="var(--border)"
+            fill="oklch(0.88 0.04 280 / 0.65)"
+            stroke="oklch(0.72 0.06 275 / 0.45)"
             strokeWidth={1.5}
             strokeLinejoin="round"
           />

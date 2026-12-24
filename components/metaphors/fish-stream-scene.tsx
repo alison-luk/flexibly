@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { SceneFrame } from "@/components/scene-frame";
 import { useState } from "react";
 
 type Props = {
@@ -14,26 +15,47 @@ export function FishStreamScene({ onDragOut }: Props) {
 
   return (
     <div className="space-y-2">
-      <svg
-        viewBox="0 0 360 160"
-        className="h-40 w-full touch-pan-x rounded-lg bg-muted/50"
-        onPointerMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width;
-          setPos(Math.max(0, Math.min(1, x)));
-        }}
-        role="img"
-        aria-label="Fish beside stream"
-      >
-        <rect width="360" height="160" className="fill-muted/30" />
-        <rect x="0" y="70" width="360" height="90" className="fill-primary/20" />
-        <ellipse cx={80 + pos * 200} cy={dipped ? 100 : 55} rx="22" ry="12" className="fill-primary" />
-        <text x="180" y="150" textAnchor="middle" className="fill-foreground text-xs">
-          {dipped ? "In the stream" : "Beside the stream"}
-        </text>
-      </svg>
+      <SceneFrame layoutClassName="h-40 w-full touch-pan-x">
+        <svg
+          viewBox="0 0 360 160"
+          className="absolute inset-0 h-full w-full"
+          onPointerMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            setPos(Math.max(0, Math.min(1, x)));
+          }}
+          role="img"
+          aria-label="Fish beside stream"
+        >
+          <rect width="360" height="160" fill="oklch(0.96 0.02 160 / 0.35)" />
+          <rect x="0" y="68" width="360" height="92" rx="8" fill="oklch(0.82 0.1 230 / 0.45)" />
+          <path
+            d="M0 95 Q90 88 180 94 T360 90"
+            fill="none"
+            stroke="oklch(1 0 0 / 0.35)"
+            strokeWidth="2"
+          />
+          <ellipse
+            cx={80 + pos * 200}
+            cy={dipped ? 100 : 52}
+            rx="26"
+            ry="14"
+            fill="oklch(0.72 0.12 275)"
+          />
+          <ellipse
+            cx={68 + pos * 200}
+            cy={dipped ? 100 : 52}
+            rx="6"
+            ry="4"
+            fill="oklch(0.95 0.02 280)"
+          />
+          <text x="180" y="148" textAnchor="middle" fill="oklch(0.48 0.05 275)" style={{ fontSize: 12 }}>
+            {dipped ? "In the stream" : "Beside the stream"}
+          </text>
+        </svg>
+      </SceneFrame>
       <div className="flex gap-2">
-        <Button type="button" size="sm" variant="secondary" onClick={() => { setPos(0.2); }}>
+        <Button type="button" size="sm" variant="secondary" onClick={() => setPos(0.2)}>
           Dipped in
         </Button>
         <Button

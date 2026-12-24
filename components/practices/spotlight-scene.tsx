@@ -40,36 +40,35 @@ export function SpotlightScene({
   return (
     <div className="flex flex-col gap-6">
       <div
-        className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-xl border bg-[oklch(0.16_0.02_250)]"
+        className="aura-scene-canvas relative mx-auto aspect-[4/3] w-full max-w-md"
         role="img"
         aria-label={`Spotlight on ${display}`}
       >
         <svg viewBox="0 0 400 300" className="h-full w-full" aria-hidden>
           <defs>
             <radialGradient id={gradId} cx="50%" cy="42%" r="50%">
-              <stop offset="0%" stopColor="oklch(0.95 0.04 85)" stopOpacity={innerOpacity} />
-              <stop offset="45%" stopColor="oklch(0.75 0.06 75)" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="oklch(0.2 0.02 250)" stopOpacity="0" />
+              <stop offset="0%" stopColor="oklch(0.97 0.06 85)" stopOpacity={innerOpacity} />
+              <stop offset="50%" stopColor="oklch(0.88 0.1 320)" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="oklch(0.85 0.08 275)" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect width="400" height="300" fill="oklch(0.14 0.02 250)" />
+          <rect width="400" height="300" fill="oklch(0.55 0.1 290 / 0.35)" />
+          <rect width="400" height="300" fill="oklch(0.92 0.04 280 / 0.5)" />
           <ellipse cx="200" cy="118" rx={radius * 2.2} ry={radius * 2.6} fill={`url(#${gradId})`} />
           <path
             d="M200 280 L120 40 L160 40 Z"
-            fill="oklch(0.22 0.02 250)"
-            opacity="0.5"
+            fill="oklch(0.75 0.08 285 / 0.25)"
           />
           <path
             d="M200 280 L280 40 L240 40 Z"
-            fill="oklch(0.22 0.02 250)"
-            opacity="0.5"
+            fill="oklch(0.75 0.08 285 / 0.25)"
           />
           <text
             x="200"
             y="125"
             textAnchor="middle"
             dominantBaseline="middle"
-            fill="oklch(0.98 0.02 85)"
+            fill="oklch(0.38 0.06 275)"
             style={{ fontSize: feeling.trim() ? 22 : 16, fontWeight: 600 }}
           >
             {display.length > 28 ? `${display.slice(0, 26)}…` : display}

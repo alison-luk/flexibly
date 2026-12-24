@@ -70,7 +70,7 @@ export function HomeDashboard() {
             <Link
               key={t.href}
               href={t.href}
-              className="rounded-xl border border-border/70 bg-gradient-to-br from-card to-accent/40 p-3 shadow-sm transition-colors hover:border-primary/25 hover:shadow-md"
+              className="aura-tile"
             >
               <p className="text-sm font-semibold">{t.title}</p>
               <p className="text-xs text-muted-foreground">{t.sub}</p>
@@ -80,22 +80,22 @@ export function HomeDashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-2 text-sm">
-        <Link href="/practice/body-scan" className="rounded-lg border px-3 py-2">
+        <Link href="/practice/body-scan" className="aura-tile px-3 py-2">
           Body scan
         </Link>
-        <Link href="/practice/spotlight" className="rounded-lg border px-3 py-2">
+        <Link href="/practice/spotlight" className="aura-tile px-3 py-2">
           Spotlight
         </Link>
-        <Link href="/values" className="rounded-lg border px-3 py-2">
+        <Link href="/values" className="aura-tile px-3 py-2">
           Values
         </Link>
-        <Link href="/practice" className="rounded-lg border px-3 py-2">
+        <Link href="/practice" className="aura-tile px-3 py-2">
           Library
         </Link>
-        <Link href="/learn" className="rounded-lg border px-3 py-2">
+        <Link href="/learn" className="aura-tile px-3 py-2">
           Learn
         </Link>
-        <Link href="/resources" className="rounded-lg border px-3 py-2">
+        <Link href="/resources" className="aura-tile px-3 py-2">
           Resources
         </Link>
       </div>
