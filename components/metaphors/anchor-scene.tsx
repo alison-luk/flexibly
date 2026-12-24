@@ -9,51 +9,43 @@ type Props = {
   onDrop?: () => void;
 };
 
-const ANCHOR_STROKE = "oklch(0.48 0.09 275)";
-const ANCHOR_FILL = "oklch(0.58 0.1 275)";
+const ANCHOR_STROKE = "oklch(0.45 0.1 275)";
+const ANCHOR_FILL = "oklch(0.62 0.1 275 / 0.35)";
 
-/** Nautical anchor icon (ring, shank, stock, flukes) — hangs from the chain at `y`. */
+/**
+ * Classic anchor silhouette (ring, shank, stock, curved arms) — same geometry as
+ * common icon sets; scaled 2× and hung so the ring top meets the chain at `y`.
+ */
 function AnchorGraphic({ y }: { y: number }) {
-  const chainEnd = y - 18;
+  const icon = (
+    <g
+      stroke={ANCHOR_STROKE}
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx={12} cy={5} r={3} fill="none" />
+      <path d="M12 22V8" fill="none" />
+      <path d="M5 12H2a10 10 0 0 0 20 0h-3" fill={ANCHOR_FILL} />
+    </g>
+  );
+
   return (
     <>
       <line
         x1={180}
-        y1={30}
+        y1={34}
         x2={180}
-        y2={chainEnd}
+        y2={y}
         stroke={ANCHOR_STROKE}
         strokeWidth={2.5}
         strokeLinecap="round"
-        strokeDasharray={y > 50 ? "0" : "5 4"}
       />
-      <g transform={`translate(180, ${y})`}>
-        <circle cx={0} cy={-14} r={4.2} fill="none" stroke={ANCHOR_STROKE} strokeWidth={2.2} />
-        <line
-          x1={0}
-          y1={-9.5}
-          x2={0}
-          y2={9}
-          stroke={ANCHOR_STROKE}
-          strokeWidth={2.8}
-          strokeLinecap="round"
-        />
-        <line
-          x1={-11}
-          y1={1}
-          x2={11}
-          y2={1}
-          stroke={ANCHOR_STROKE}
-          strokeWidth={2.8}
-          strokeLinecap="round"
-        />
-        <path
-          d="M -11 1 C -12.5 15 -5.5 23 0 21 C 5.5 23 12.5 15 11 1 Z"
-          fill={ANCHOR_FILL}
-          stroke={ANCHOR_STROKE}
-          strokeWidth={1.5}
-          strokeLinejoin="round"
-        />
+      <g
+        className="transition-transform duration-700 ease-out"
+        transform={`translate(180, ${y}) scale(2.15) translate(-12, 0)`}
+      >
+        {icon}
       </g>
     </>
   );
