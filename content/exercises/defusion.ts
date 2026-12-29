@@ -82,7 +82,7 @@ export const DEFUSION_EXERCISES: Exercise[] = [
       {
         type: "metaphorInteract",
         metaphor: "stream-fish",
-        hint: "Drag toward the stream (in) and back out (beside).",
+        hint: "Drag the fish between the bank and the stream, or use the buttons. Step onto the bank to continue.",
         requiredAction: "fish-drag-out",
       },
       {

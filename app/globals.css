@@ -239,11 +239,43 @@
   }
 }
 
+@keyframes stream-flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes thought-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(92px);
+  }
+}
+
+.stream-flow-line {
+  animation: stream-flow 3.2s linear infinite;
+}
+
+.stream-flow-line-slow {
+  animation-duration: 4.8s;
+}
+
+.stream-thought {
+  animation: thought-drift 11s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aura-orb {
     animation: none;
   }
   .aura-tile:hover {
     transform: none;
+  }
+  .stream-flow-line,
+  .stream-flow-line-slow,
+  .stream-thought {
+    animation: none;
   }
 }
