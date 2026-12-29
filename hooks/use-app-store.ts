@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { getServerSnapshotState, readState, resetStoreSnapshotCache } from "@/lib/store";
+import type { AppState } from "@/lib/types";
 
 const STORAGE_KEY = "flexibly-app-v1";
 
