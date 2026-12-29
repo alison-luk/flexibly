@@ -300,6 +300,7 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
           <MetaphorPlayer
             metaphor={step.metaphor}
             requiredAction={step.requiredAction}
+            fieldValues={fields}
             onActionComplete={(action) =>
               setMetaphorDone((m) => ({ ...m, [action]: true }))
             }
