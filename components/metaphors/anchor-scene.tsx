@@ -91,9 +91,11 @@ export function AnchorScene({ dropped: controlled, onDrop }: Props) {
           />
           <ellipse cx="180" cy="108" rx="52" ry="14" fill="oklch(0.88 0.05 250 / 0.5)" />
           <AnchorGraphic y={dropY} />
-          <text x="180" y="108" textAnchor="middle" fill="oklch(0.45 0.05 275)" style={{ fontSize: 11 }}>
-            {dropped ? "Moored in the moment" : "Tap to drop anchor"}
-          </text>
+          {!dropped && (
+            <text x="180" y="108" textAnchor="middle" fill="oklch(0.45 0.05 275)" style={{ fontSize: 11 }}>
+              Tap to drop anchor
+            </text>
+          )}
         </svg>
       </SceneFrame>
       <Button type="button" variant="secondary" size="sm" onClick={drop}>
