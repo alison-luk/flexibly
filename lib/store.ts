@@ -55,6 +55,11 @@ export function readState(): AppState {
   return loadRaw();
 }
 
+/** SSR + hydration first paint — must not read localStorage (avoids hydration mismatch). */
+export function getServerSnapshotState(): AppState {
+  return EMPTY_STATE;
+}
+
 export function writeState(next: AppState) {
   const raw = JSON.stringify(next);
   localStorage.setItem(STORAGE_KEY, raw);

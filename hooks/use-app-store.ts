@@ -1,13 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { readState, resetStoreSnapshotCache } from "@/lib/store";
-import type { AppState } from "@/lib/types";
+import { getServerSnapshotState, readState, resetStoreSnapshotCache } from "@/lib/store";
 
 const STORAGE_KEY = "flexibly-app-v1";
 
 function getServerSnapshot(): AppState {
-  return readState();
+  return getServerSnapshotState();
 }
 
 function subscribe(cb: () => void) {
