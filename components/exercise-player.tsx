@@ -267,11 +267,13 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
           <p className="text-sm leading-relaxed">{step.body}</p>
           <AnchorScene
             dropped={anchorDropped}
-            onDrop={() => setAnchorDropped(true)}
+            onDrop={() => {
+              if (timerLeft !== null && timerLeft > 0) return;
+              setAnchorDropped(true);
+              setMetaphorDone((m) => ({ ...m, "drop-anchor": true }));
+              setTimerLeft(step.seconds);
+            }}
           />
-          <p className="text-xs text-muted-foreground">
-            Start the timer when you are ready — the anchor drops as you begin.
-          </p>
           <TimerStep
             seconds={step.seconds}
             label={step.label}
@@ -285,6 +287,9 @@ export function ExercisePlayer({ exercise, onFinish }: Props) {
           />
           {timerLeft !== null && timerLeft > 0 && (
             <p className="text-xs font-medium text-primary">Timer running… Continue when it ends.</p>
+          )}
+          {timerLeft === null && (
+            <p className="text-xs text-muted-foreground">Tap the anchor or press Start.</p>
           )}
         </div>
       )}
@@ -363,7 +368,7 @@ function TimerStep({
       <p className="text-2xl font-semibold tabular-nums">
         {timerLeft === null ? seconds : timerLeft}s
       </p>
-      <Button type="button" variant="secondary" disabled={running} onClick={start}>
+      <Button type="button" disabled={running} onClick={start}>
         Start timer
       </Button>
     </div>

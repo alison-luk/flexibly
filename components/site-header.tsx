@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { DropAnchorLink } from "@/components/drop-anchor-link";
 
 export function SiteHeader() {
   return (
@@ -9,9 +8,7 @@ export function SiteHeader() {
         <Link href="/" className="text-base font-semibold tracking-wide text-foreground/90">
           Flexibly
         </Link>
-        <Link href="/help" className={cn(buttonVariants({ size: "sm" }))}>
-          Help now
-        </Link>
+        <DropAnchorLink size="sm" />
       </div>
     </header>
   );

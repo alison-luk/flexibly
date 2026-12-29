@@ -79,8 +79,8 @@ export function WelcomeFlow() {
             <CardTitle>Where would you like to start?</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
-            <Button type="button" onClick={() => finish("/help")}>
-              Help now — drop anchor
+            <Button type="button" onClick={() => finish(`/practice/anchor?run=${Date.now()}`)}>
+              Drop anchor
             </Button>
             <Button type="button" variant="secondary" onClick={() => finish("/learn/happiness-trap")}>
               Learn path — happiness trap lesson

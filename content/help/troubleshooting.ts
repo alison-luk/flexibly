@@ -53,6 +53,6 @@ export const TROUBLESHOOTING_CARDS: TroubleshootCard[] = [
     id: "anchor-not-working",
     title: "Anchor isn't helping today",
     body: "Different tools for different days. Try defusion (radio or cars) or acceptance (body scan). There is no single right order.",
-    href: "/help/anchor",
+    href: "/practice/anchor",
   },
 ];

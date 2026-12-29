@@ -39,7 +39,7 @@ export function PracticeExerciseClient({ id }: { id: string }) {
   }
 
   const finishHref =
-    exercise.category === "anchor" ? "/help" : exercise.category === "lesson" ? "/learn" : "/";
+    exercise.category === "anchor" ? "/" : exercise.category === "lesson" ? "/learn" : "/";
 
   function handleFinish() {
     router.push(finishHref);
@@ -69,7 +69,7 @@ export function PracticeExerciseClient({ id }: { id: string }) {
               <p>
                 <span className="font-medium text-foreground">If it&apos;s not working: </span>
                 {exercise.whenNotWorking}{" "}
-                <Link href="/help/troubleshooting" className="underline">
+                <Link href="/resources/troubleshooting" className="underline">
                   Troubleshooting
                 </Link>
               </p>

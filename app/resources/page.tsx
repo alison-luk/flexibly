@@ -38,6 +38,9 @@ export default function ResourcesPage() {
             <DataBackup />
           </CardContent>
         </Card>
+        <Link href="/resources/troubleshooting" className={cn(buttonVariants({ variant: "secondary" }))}>
+          Practice troubleshooting
+        </Link>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>
           Back home
         </Link>

@@ -62,7 +62,8 @@ Production build on your machine: `npm run build` then `npm run start -- -H 127.
 |------|--------|
 | First-time welcome | `/welcome` |
 | Home dashboard | `/` |
-| Help now + anchor chooser | `/help`, `/help/anchor`, `/help/troubleshooting` |
+| Drop anchor (quick) | `/practice/anchor` |
+| Troubleshooting | `/resources/troubleshooting` |
 | Practice library | `/practice`, `/practice/[id]` |
 | Body scan & spotlight | `/practice/body-scan`, `/practice/spotlight` |
 | Learn path (6 lessons) + guided exercises | `/learn`, `/learn/[slug]` |

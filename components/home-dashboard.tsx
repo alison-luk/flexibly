@@ -4,10 +4,10 @@ import Link from "next/link";
 import { LEARN_MODULES } from "@/content/modules";
 import { useAppStore } from "@/hooks/use-app-store";
 import type { ActionEntry } from "@/lib/types";
+import { DropAnchorLink } from "@/components/drop-anchor-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const TILES = [
-  { href: "/help", title: "Drop anchor", sub: "Help now" },
   { href: "/practice/defusion-radio", title: "Radio mind", sub: "Defusion" },
   { href: "/practice/defusion-tv", title: "TV thoughts", sub: "Defusion" },
   { href: "/practice/defusion-cars", title: "Window & cars", sub: "Defusion" },
@@ -25,6 +25,14 @@ export function HomeDashboard() {
 
   return (
     <div className="flex flex-col gap-6">
+      <Card className="border-primary/25 bg-card/90">
+        <CardHeader className="gap-3">
+          <CardTitle className="text-lg">Need grounding now?</CardTitle>
+          <CardDescription>One tap — short timer, feet on the floor, notice the room.</CardDescription>
+          <DropAnchorLink className="w-full sm:w-auto" size="lg" />
+        </CardHeader>
+      </Card>
+
       {pinned && (
         <Card>
           <CardHeader>
